@@ -19,14 +19,19 @@ menuDiv.innerHTML="";
 productos.forEach(p=>{
 
 menuDiv.innerHTML += `
-<div>
+<div class="card">
+
 <h3>${p.nombre}</h3>
 <p>$${p.precio}</p>
+
+<div class="botones">
 
 ${rol==="admin" ? `
 <button onclick="editarTaco(${p.id})">Editar</button>
 <button onclick="eliminarTaco(${p.id})">Eliminar</button>
 ` : ""}
+
+</div>
 
 </div>
 `;
@@ -78,6 +83,14 @@ body:JSON.stringify({nombre:nuevoNombre})
 });
 
 cargarMenu();
+
+}
+
+function cerrarSesion(){
+
+localStorage.removeItem("rol");
+
+window.location.href="/interfaces/login.html";
 
 }
 
